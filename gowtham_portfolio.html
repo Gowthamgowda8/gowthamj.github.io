@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gowtham J — Cloud & DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0c10;--surface:#111318;--surface2:#181b22;
+    --accent:#00e5b0;--accent2:#3a8fff;--accent3:#ff6f3c;
+    --text:#f0f2f5;--muted:#7a8494;--border:#22262f;
+    --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 40%,rgba(0,229,176,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(58,143,255,.07) 0%,transparent 60%);pointer-events:none}
+  .grid-overlay{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.4;pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,176,.1);border:1px solid rgba(0,229,176,.3);color:var(--accent);font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:28px;font-family:var(--font-head)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+  h1{font-family:var(--font-head);font-size:clamp(48px,8vw,90px);font-weight:800;line-height:.95;letter-spacing:-2px;margin-bottom:24px}
+  h1 .line1{display:block;color:var(--text)}
+  h1 .line2{display:block;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .subtitle{font-size:18px;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:40px;font-weight:300}
+  .contact-row{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:48px}
+  .contact-item{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .contact-item a{color:var(--accent2);text-decoration:none}
+  .contact-item a:hover{color:var(--accent)}
+  .icon{width:16px;height:16px;opacity:.7;flex-shrink:0}
+
+  section{padding:80px 8vw;border-top:1px solid var(--border)}
+  .section-label{font-family:var(--font-head);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .section-title{font-family:var(--font-head);font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-1px;margin-bottom:48px;color:var(--text)}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .skill-card-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .skill-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .skill-card-title{font-family:var(--font-head);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:6px}
+
+  .exp-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;position:relative;overflow:hidden}
+  .exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .exp-role{font-family:var(--font-head);font-size:24px;font-weight:700;margin-bottom:4px}
+  .exp-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+  .exp-company{color:var(--accent);font-size:15px;font-weight:500}
+  .exp-date{color:var(--muted);font-size:14px}
+  .exp-section-title{font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin:20px 0 12px}
+  .exp-items{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .exp-items li{display:flex;gap:10px;font-size:14px;color:var(--muted);line-height:1.6}
+  .exp-items li::before{content:'→';color:var(--accent);flex-shrink:0;font-weight:700;margin-top:1px}
+
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .edu-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .edu-degree{font-family:var(--font-head);font-size:16px;font-weight:700;margin-bottom:6px}
+  .edu-school{color:var(--muted);font-size:13px;margin-bottom:8px;line-height:1.5}
+  .edu-year{background:rgba(58,143,255,.15);color:var(--accent2);font-size:11px;padding:3px 10px;border-radius:100px;display:inline-block;font-weight:500}
+
+  .cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .cert-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+  .cert-bullet{width:8px;height:8px;border-radius:50%;background:var(--accent3);flex-shrink:0;margin-top:6px}
+  .cert-text{font-size:14px;color:var(--muted);line-height:1.6}
+
+  .comp-cloud{display:flex;flex-wrap:wrap;gap:10px}
+  .comp-tag{background:transparent;border:1px solid var(--border);color:var(--text);font-size:13px;padding:8px 16px;border-radius:8px;transition:all .2s;cursor:default}
+  .comp-tag:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,229,176,.05)}
+
+  footer{padding:40px 8vw;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .footer-name{font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--text)}
+  .footer-links{display:flex;gap:20px}
+  .footer-links a{color:var(--muted);font-size:13px;text-decoration:none;transition:color .2s}
+  .footer-links a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" style="border:none">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div style="position:relative;z-index:1">
+    <div class="badge"><span class="dot"></span>Open to Opportunities</div>
+    <h1>
+      <span class="line1">Gowtham J</span>
+      <span class="line2">Cloud & DevOps</span>
+    </h1>
+    <p class="subtitle">Building scalable, secure cloud infrastructure on AWS with end-to-end DevOps automation — from CI/CD pipelines to Kubernetes orchestration.</p>
+    <div class="contact-row">
+      <div class="contact-item">
+        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 7V5z"/></svg>
+        8088128014
+      </div>
+      <div class="contact-item">
+        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <a href="mailto:gowthamgowda97758@gmail.com">gowthamgowda97758@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <a href="https://linkedin.com/in/gowtham-gowda" target="_blank">linkedin.com/in/gowtham-gowda</a>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Bengaluru, Karnataka, India
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon" style="background:rgba(0,229,176,.12)">☁️</div>
+        <span class="skill-card-title" style="color:var(--accent)">AWS Cloud</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">RDS</span><span class="tag">IAM</span><span class="tag">Elastic Beanstalk</span><span class="tag">Auto Scaling</span><span class="tag">ELB</span><span class="tag">CloudWatch</span><span class="tag">AMI</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon" style="background:rgba(58,143,255,.12)">⚙️</div>
+        <span class="skill-card-title" style="color:var(--accent2)">DevOps Tools</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">GitHub</span><span class="tag">CI/CD Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon" style="background:rgba(255,111,60,.12)">🛡️</div>
+        <span class="skill-card-title" style="color:var(--accent3)">Cloud Security</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">AWS IAM</span><span class="tag">MFA</span><span class="tag">RBAC</span><span class="tag">AWS WAF</span><span class="tag">DLP</span><span class="tag">Endpoint Security</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon" style="background:rgba(0,229,176,.12)">🐧</div>
+        <span class="skill-card-title" style="color:var(--accent)">Linux Admin</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Ubuntu</span><span class="tag">RHEL</span><span class="tag">LVM</span><span class="tag">RAID</span><span class="tag">User Management</span><span class="tag">Backup & Recovery</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon" style="background:rgba(58,143,255,.12)">🌐</div>
+        <span class="skill-card-title" style="color:var(--accent2)">Networking</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">VPN</span><span class="tag">Firewalls</span><span class="tag">Subnetting</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon" style="background:rgba(255,111,60,.12)">🗄️</div>
+        <span class="skill-card-title" style="color:var(--accent3)">Databases & IaC</span>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Amazon RDS</span><span class="tag">MySQL</span><span class="tag">Terraform</span><span class="tag">Remote Backends</span><span class="tag">State Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section>
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Work History</h2>
+  <div class="exp-card">
+    <div class="exp-role">Cloud and DevOps Intern</div>
+    <div class="exp-meta">
+      <span class="exp-company">Web Application Project · Mysuru, Karnataka</span>
+      <span class="exp-date">May 2024</span>
+    </div>
+    <div class="exp-section-title">AWS Cloud Infrastructure</div>
+    <ul class="exp-items">
+      <li>Provisioned EC2 instances and configured ELB and Auto Scaling Groups for high availability and fault tolerance.</li>
+      <li>Designed secure Amazon VPC architectures with subnets, route tables, internet gateways, and security groups per AWS Well-Architected Framework.</li>
+      <li>Managed S3 buckets with object versioning, lifecycle policies, and cross-region replication for durability and compliance.</li>
+      <li>Created custom AMIs to standardise server configurations and reduce deployment time for new instances.</li>
+      <li>Performed AWS cost analysis and applied right-sizing, reserved instances, and lifecycle automation to reduce infrastructure costs.</li>
+      <li>Configured Amazon RDS with MySQL, automated backups, and multi-AZ settings for high availability.</li>
+    </ul>
+    <div class="exp-section-title">DevOps Automation & CI/CD</div>
+    <ul class="exp-items">
+      <li>Set up Jenkins master-slave architecture integrated with GitHub, building automated CI/CD pipelines for build, test, and deploy workflows.</li>
+      <li>Created custom Docker images, managed container volumes, port mappings, and Docker networks across development and staging.</li>
+      <li>Deployed containerised applications via Kubernetes, configuring deployments, services, ConfigMaps, and resource quotas.</li>
+      <li>Authored reusable Terraform modules, managed remote state files, and enforced infrastructure consistency using IaC best practices.</li>
+    </ul>
+    <div class="exp-section-title">Cloud Security & Linux Administration</div>
+    <ul class="exp-items">
+      <li>Created and managed AWS IAM users, roles, and policies enforcing least-privilege access with MFA for all privileged accounts.</li>
+      <li>Configured AWS WAF and RBAC policies to protect cloud-hosted applications from security threats.</li>
+      <li>Administered Ubuntu and RHEL systems including LVM, RAID, user/group management, and automated backup strategies.</li>
+      <li>Deployed endpoint security including anti-virus, anti-malware, and DLP tools to protect organisational infrastructure.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section>
+  <p class="section-label">Education</p>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+      <div class="edu-school">SBRR Mahajan First Grade College, Mysuru, Karnataka</div>
+      <span class="edu-year">2021 – 2024</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Pre-University Certificate (PUC)</div>
+      <div class="edu-school">Morarji Desai Residential College, Doddaballapura, Karnataka</div>
+      <span class="edu-year">2019 – 2020</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Secondary School Certificate (SSLC)</div>
+      <div class="edu-school">SK Public School, Bommasandra, Karnataka</div>
+      <span class="edu-year">2006 – 2018</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section>
+  <p class="section-label">Training</p>
+  <h2 class="section-title">Certifications & Training</h2>
+  <div class="cert-list">
+    <div class="cert-item">
+      <div class="cert-bullet"></div>
+      <div class="cert-text">AWS Cloud Practitioner Essentials — EC2, VPC, S3, IAM, RDS, CloudWatch, Auto Scaling, Elastic Load Balancing</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-bullet"></div>
+      <div class="cert-text">DevOps Tools Training — Jenkins CI/CD, Docker containerisation, Kubernetes orchestration, Terraform IaC</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-bullet"></div>
+      <div class="cert-text">Linux Administration Training — RHEL and Ubuntu system administration, LVM, RAID, backup and recovery</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-bullet"></div>
+      <div class="cert-text">Network and Security Fundamentals — TCP/IP, DNS, DHCP, VPN, Firewall configuration, IAM, MFA, RBAC</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCIES -->
+<section>
+  <p class="section-label">Competencies</p>
+  <h2 class="section-title">Core Strengths</h2>
+  <div class="comp-cloud">
+    <span class="comp-tag">Cloud Engineering</span>
+    <span class="comp-tag">DevOps Engineering</span>
+    <span class="comp-tag">AWS Infrastructure</span>
+    <span class="comp-tag">Linux Administration</span>
+    <span class="comp-tag">CI/CD Pipelines</span>
+    <span class="comp-tag">Docker</span>
+    <span class="comp-tag">Kubernetes</span>
+    <span class="comp-tag">Terraform</span>
+    <span class="comp-tag">Jenkins</span>
+    <span class="comp-tag">Infrastructure as Code</span>
+    <span class="comp-tag">Cloud Security</span>
+    <span class="comp-tag">AWS IAM</span>
+    <span class="comp-tag">Network Security</span>
+    <span class="comp-tag">Amazon EC2</span>
+    <span class="comp-tag">Amazon S3</span>
+    <span class="comp-tag">Amazon RDS</span>
+    <span class="comp-tag">Amazon VPC</span>
+    <span class="comp-tag">Auto Scaling</span>
+    <span class="comp-tag">Elastic Load Balancing</span>
+    <span class="comp-tag">Cost Optimisation</span>
+    <span class="comp-tag">Agile Collaboration</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Gowtham J</div>
+  <div class="footer-links">
+    <a href="mailto:gowthamgowda97758@gmail.com">Email</a>
+    <a href="tel:8088128014">Phone</a>
+    <a href="https://linkedin.com/in/gowtham-gowda" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
